@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import AboutPanel from '../components/AboutPanel.astro';
+import StatsPanel from '../components/StatsPanel.astro';
+import SkillsPanel from '../components/SkillsPanel.astro';
+import SkillDrawer from '../components/SkillDrawer.astro';
+import ExperienceSection from '../components/ExperienceSection.astro';
+import LatestWork from '../components/LatestWork.astro';
+import ContactSection from '../components/ContactSection.astro';
+---
+
+<Layout title="Gaajendren">
+  <Nav />
+  <Hero />
+
+  <div class="max-w-5xl m-auto p-6 flex flex-row justify-center items-stretch gap-5">
+    <div class="flex flex-col md:flex-row w-full gap-4">
+      <div class="w-full md:w-2/3 flex flex-col gap-4 items-start h-full">
+        <AboutPanel />
+        <StatsPanel />
+      </div>
+
+      <SkillsPanel />
+    </div>
+  </div>
+
+  <ExperienceSection />
+  <LatestWork />
+  <ContactSection />
+  <SkillDrawer />
+</Layout>

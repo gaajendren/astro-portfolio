@@ -1,0 +1,338 @@
+@import "tailwindcss";
+
+html,
+body {
+  min-height: 100vh;
+  min-width: 100%;
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+/* ── Keyframes ───────────────────────────────────────────────────────── */
+@keyframes fire-glow {
+  0% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 0.8; transform: scale(1.2); }
+  100% { opacity: 0.3; transform: scale(0.8); }
+}
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 0.8; }
+  20% { opacity: 0.6; }
+  40% { opacity: 1; }
+  60% { opacity: 0.7; }
+  80% { opacity: 0.9; }
+}
+
+.animate-fire-glow {
+  animation: fire-glow 2s ease-in-out infinite;
+}
+
+.animate-rotate {
+  animation: rotate 8s linear infinite;
+}
+
+/* ── Skill drawer overlay ───────────────────────────────────────────── */
+#drawer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+#drawer-overlay.is-open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* Mobile: bottom sheet */
+#skill-drawer {
+  position: relative;
+  z-index: 101;
+  width: 100%;
+  background: #1e1e1e;
+  display: flex;
+  flex-direction: column;
+  padding: 0 24px 40px;
+  box-shadow: 0 -8px 48px rgba(0, 0, 0, 0.6);
+  height: 50vh;
+  border-radius: 24px 24px 0 0;
+  overflow: hidden;
+  will-change: transform, height;
+  transform: translateY(100%);
+  transition:
+    transform 0.35s cubic-bezier(0.32, 0.72, 0, 1),
+    height 0.32s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+#skill-drawer.sheet-open {
+  transform: translateY(0);
+}
+
+/* Desktop: centered modal */
+@media (min-width: 768px) {
+  #drawer-overlay {
+    align-items: center;
+    justify-content: center;
+  }
+
+  #skill-drawer {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.88);
+    width: min(460px, 90vw);
+    height: auto !important;
+    min-height: 220px;
+    border-radius: 20px;
+    padding: 32px 32px 36px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.75);
+    transition:
+      transform 0.28s cubic-bezier(0.34, 1.4, 0.64, 1),
+      opacity 0.22s ease;
+    opacity: 0;
+  }
+
+  #skill-drawer.sheet-open {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+
+  #drawer-handle {
+    display: none;
+  }
+}
+
+#drawer-handle {
+  width: 44px;
+  height: 5px;
+  border-radius: 9999px;
+  background: #444;
+  margin: 14px auto 18px;
+  flex-shrink: 0;
+  cursor: grab;
+  transition: background 0.3s;
+  touch-action: none;
+}
+
+#drawer-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+  flex-shrink: 0;
+}
+
+#drawer-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  overflow-y: auto;
+}
+
+#drawer-close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  background: #2e2e2e;
+  border: none;
+  color: #aaa;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: background 0.2s, color 0.2s;
+  z-index: 10;
+}
+
+#drawer-close:hover {
+  background: #3a3a3a;
+  color: #fff;
+}
+
+.skill-card {
+  cursor: pointer;
+}
+
+.drawer-tag {
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 9999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--tag-color);
+  color: var(--tag-color);
+}
+
+/* ── Experience section ─────────────────────────────────────────────── */
+.exp-section {
+  font-family: var(--font-sans);
+}
+
+.section-title {
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.05em;
+}
+
+.exp-card {
+  background: rgba(46, 46, 46, 0.75);
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+  border: 0.5px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.exp-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #2dd4bf;
+  border-radius: 3px 0 0 3px;
+}
+
+.exp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.exp-role {
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 2px;
+}
+
+.exp-company {
+  color: #2dd4bf;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin: 0 0 6px;
+}
+
+.exp-date {
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 0.78rem;
+  white-space: nowrap;
+  margin-top: 2px;
+}
+
+.exp-type {
+  display: inline-block;
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.badge-intern {
+  background: rgba(234, 179, 8, 0.15);
+  color: #facc15;
+  border: 0.5px solid rgba(234, 179, 8, 0.3);
+}
+
+.badge-full {
+  background: rgba(45, 212, 191, 0.12);
+  color: #2dd4bf;
+  border: 0.5px solid rgba(45, 212, 191, 0.3);
+}
+
+.exp-desc {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.82rem;
+  line-height: 1.65;
+  margin: 0 0 10px;
+}
+
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tech-tag {
+  font-size: 0.7rem;
+  padding: 2px 9px;
+  border-radius: 6px;
+  border: 0.5px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.projects-label {
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 0.72rem;
+  margin-bottom: 5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.proj-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+}
+
+.proj-list li {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.79rem;
+  padding: 2px 0;
+  padding-left: 12px;
+  position: relative;
+}
+
+.proj-list li::before {
+  content: '·';
+  position: absolute;
+  left: 0;
+  color: #2dd4bf;
+}
+
+/* ── Lenis (required CSS from the Lenis docs) ───────────────────────── */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}

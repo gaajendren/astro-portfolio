@@ -1,0 +1,32 @@
+---
+import type { ExperienceEntry } from '../data/experience';
+
+interface Props {
+  entry: ExperienceEntry;
+}
+
+const { entry } = Astro.props;
+const badgeClass = entry.employmentType === 'Full-time' ? 'badge-full' : 'badge-intern';
+---
+
+<div class="exp-card" data-exp-card>
+  <div class="exp-header">
+    <div>
+      <p class="exp-role">{entry.role}</p>
+      <p class="exp-company">{entry.company}</p>
+      <span class={`exp-type ${badgeClass}`}>{entry.employmentType}</span>
+    </div>
+    <div class="exp-date">{entry.dateRange}</div>
+  </div>
+
+  <p class="exp-desc">{entry.description}</p>
+
+  <div class="projects-label">{entry.projectsLabel}</div>
+  <ul class="proj-list">
+    {entry.projects.map((project) => <li>{project}</li>)}
+  </ul>
+
+  <div class="tech-tags">
+    {entry.tech.map((tech) => <span class="tech-tag">{tech}</span>)}
+  </div>
+</div>

@@ -1,0 +1,50 @@
+---
+const name = 'GAAJENDREN VIVEGANANTHAN';
+const words = name.split(' ');
+---
+
+<div class="md:pt-32 pt-24 max-w-5xl m-auto relative flex justify-center items-center p-6">
+  <div class="w-full relative group flex items-center justify-center">
+    <div class="absolute inset-0 overflow-hidden rounded-2xl">
+      <!-- depth layer: background glow, moves slowest -->
+      <div data-hero-glow class="absolute inset-0 bg-gradient-to-tr from-[#2e2e2e] to-[#575757]"></div>
+    </div>
+
+    <div data-hero-portrait class="relative max-w-72 w-full h-full flex items-center justify-center">
+      <img src="/port.png" alt="Portrait of Gaajendren Vivegananthan" class="object-cover w-full h-full m-auto" />
+    </div>
+  </div>
+
+  <div class="absolute bottom-2 left-0 right-0 m-auto text-center overflow-hidden">
+    <span class="text-white font-bold text-xl md:text-3xl inline-flex flex-wrap justify-center gap-x-2">
+      {
+        words.map((word) => (
+          <span class="inline-block overflow-hidden">
+            <span data-hero-word class="inline-block">
+              {word}
+            </span>
+          </span>
+        ))
+      }
+    </span>
+  </div>
+</div>
+
+<div class="pt-4 max-w-5xl m-auto p-6">
+  <div class="relative p-3 flex justify-between items-center w-full min-[480px]:flex-row flex-col">
+    <div data-hero-subtext class="text-white font-sans text-md md:text-xl max-[480px]:mb-4">
+      Software Engineer / Developer
+    </div>
+
+    <div class="flex justify-center items-center gap-4">
+      <a
+        data-hero-cta
+        href="/gaajen_resume.pdf"
+        download="gaajen_resume.pdf"
+        class="rounded-md group hover:text-teal-300 hover:border-teal-300 px-4 py-2 text-sm font-semibold text-gray-200 ring-1 ring-white-500 dark:text-gray-200 cursor-pointer"
+      >
+        <i class="!hidden md:!inline-block fa-solid fa-file-code w-3.5 h-3.5 rounded-full me-2 text-white group-hover:text-teal-200"></i>Resume
+      </a>
+    </div>
+  </div>
+</div>

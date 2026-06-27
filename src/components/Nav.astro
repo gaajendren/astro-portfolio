@@ -1,0 +1,48 @@
+---
+---
+
+<nav class="z-10 fixed top-0 right-0 left-0 h-17 max-w-5xl m-auto">
+  <div class="flex flex-row justify-between items-center">
+    <div
+      data-dropdown-toggle="dropdown-menu"
+      data-hero-logo
+      id="profile_image"
+      class="rounded-full shadow-lg w-11 h-11 m-6 overflow-hidden cursor-pointer transform transition-all duration-300 hover:scale-110"
+    >
+      <img class="object-cover" src="/logo.jpg" alt="Gaajendren" />
+    </div>
+
+    <div
+      class="z-50 hidden my-4 text-base list-none divide-y divide-gray-100 rounded-lg shadow-sm bg-[rgba(46,46,46,1)]"
+      id="dropdown-menu"
+    >
+      <ul class="py-2 font-medium" role="none">
+        <li>
+          <a
+            href="/gaajen_resume.pdf"
+            download="gaajen_resume.pdf"
+            class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-600 dark:hover:text-white"
+            role="menuitem"
+          >
+            <div class="inline-flex items-center">
+              <i class="fa-solid fa-download w-3.5 h-3.5 rounded-full me-2 text-white"></i>
+              Resume
+            </div>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <a
+      id="container_mail"
+      class="relative flex flex-row justify-center items-center"
+      href="mailto:gaajendren@example.com"
+    >
+      <div id="box_mail" class="absolute inset-0 rounded-b-lg bg-[#2e2e2e] w-full h-full invisible"></div>
+      <i
+        id="mail"
+        class="fa-solid fa-envelope cursor-pointer fa-xl text-white transform transition-all duration-300 hover:scale-110 p-6 z-50"
+      ></i>
+    </a>
+  </div>
+</nav>

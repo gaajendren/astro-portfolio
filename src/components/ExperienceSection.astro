@@ -1,0 +1,9 @@
+---
+import { experience } from '../data/experience';
+import ExperienceCard from './ExperienceCard.astro';
+---
+
+<div class="exp-section max-w-5xl m-auto p-6">
+  <div data-title-reveal class="section-title">EXPERIENCE</div>
+  {experience.map((entry) => <ExperienceCard entry={entry} />)}
+</div>

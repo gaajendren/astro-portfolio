@@ -1,0 +1,40 @@
+---
+import type { Project } from '../data/projects';
+import { tagColorClasses } from '../data/projects';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<a
+  id={project.id}
+  data-project-card
+  href={project.href}
+  target="_blank"
+  rel="noopener noreferrer"
+  class={`${project.marginClass} sticky top-[130px] xl:top-[156px] 2xl:top-[172px] cursor-pointer transition-all duration-200 ease-in-out`}
+>
+  <div data-project-tilt class="h-[60svh] w-full">
+    <div class="rounded-t-2xl w-full flex items-center gap-2 shadow-lg bg-[#3f3f3f] p-2 px-4 h-[12%]">
+      <span class="text-gray-200 font-semibold text-sm line-clamp-1 md:line-clamp-none md:text-md">
+        {project.title}
+      </span>
+      {
+        project.tags.map((tag) => (
+          <button
+            type="button"
+            class={`py-3 px-4 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg border border-transparent focus:outline-hidden disabled:opacity-50 disabled:pointer-events-none ${tagColorClasses[tag.color]}`}
+          >
+            {tag.label}
+          </button>
+        ))
+      }
+    </div>
+    <div class="bg-[#282828] w-full rounded-b-2xl shadow-lg h-[88%] overflow-hidden">
+      <img data-project-image class={project.imageClass} src={project.image} alt={project.title} />
+    </div>
+  </div>
+</a>

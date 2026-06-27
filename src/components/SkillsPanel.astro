@@ -1,0 +1,27 @@
+---
+import { skills, accentClasses } from '../data/skills';
+---
+
+<div
+  data-skills-panel
+  class="bg-[rgba(46,46,46,0.75)] rounded-2xl shadow-lg md:w-1/3 w-full h-full self-stretch flex flex-col justify-start items-start pl-3"
+>
+  <p class="text-white font-semibold text-xl p-3">Skills</p>
+  <div class="pt-2 text-white flex flex-col w-full h-full mb-4 items-start justify-start pr-3 gap-4">
+    {
+      skills.map((skill) => (
+        <div
+          data-skill-trigger
+          data-skill-chip
+          data-label={skill.label}
+          data-color={skill.hex}
+          data-tech={skill.tech.join(',')}
+          class={`skill-card bg-[#2e2e2e] flex flex-row items-center justify-between rounded-2xl p-4 py-3 shadow-md border ${accentClasses[skill.accent].border} w-full transform transition-transform duration-300 hover:scale-102`}
+        >
+          <h3 class={`${accentClasses[skill.accent].text} text-lg font-semibold`}>{skill.label}</h3>
+          <i class="fa-solid fa-angle-up fa-sm text-white hover:text-gray-500"></i>
+        </div>
+      ))
+    }
+  </div>
+</div>
